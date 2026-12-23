@@ -1,0 +1,24 @@
+{
+    "version": "1.0.0",
+    "description": "EyalSec es-python: RASP and IAST for Python",
+    "homepage": "https://eyalsec.com",
+    "license": {
+        "identifier": "Proprietary",
+        "url": "https://eyalsec.com/legal/terms"
+    },
+    "url": "https://eyalsec.com/repo/windows/es-python-install.ps1",
+    "hash": "a1c9499e6ccd3b1618e6920c2d377550934700b044c9e2821322a52a92adf3f9",
+    "installer": {
+        "script": [
+            "& powershell -NoProfile -ExecutionPolicy Bypass -File \"$dir\\es-python-install.ps1\"",
+            "if ($LASTEXITCODE -ne 0) { abort 'es-python was not installed; the reason is above.' }"
+        ]
+    },
+    "uninstaller": {
+        "script": "if (Get-Command eyalsec -ErrorAction SilentlyContinue) { eyalsec uninstall }"
+    },
+    "notes": [
+        "Run your program protected:  es-python --conf default app.py",
+        "Open your dashboard:         es-python web"
+    ]
+}
